@@ -255,6 +255,10 @@
             "type": "nominal",
             "title": null,
             "scale": {
+              "domain": [
+                "Traditional index (ONI)",
+                "Relative index (RONI, official since 2026)"
+              ],
               "range": [
                 "#c2410c",
                 "#1d4ed8"
