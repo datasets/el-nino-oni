@@ -1,0 +1,285 @@
+{
+  "name": "el-nino-oni",
+  "title": "El Niño and La Niña: the Oceanic Niño Index since 1950 (ONI and RONI)",
+  "description": "NOAA's two Oceanic Niño Indices for every three-month season since 1950: the traditional ONI and the relative index (RONI) NOAA has used officially since February 2026, with NOAA's El Niño and La Niña classification, every episode, and weekly Pacific sea temperatures since 1981. On the traditional index the 2026 El Niño reached 2.7°C in September–November, the highest since 1950; on the relative index, which allows for the warming of the whole tropics, it reached 2.2°C, still below 1982–83, 1997–98 and 2015–16.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.weather.gov/disclaimer",
+      "title": "NOAA data: works of the US federal government, public domain"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA Climate Prediction Center, Oceanic Niño Index (ONI), ERSSTv6",
+      "path": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
+    },
+    {
+      "title": "NOAA Climate Prediction Center, Relative Oceanic Niño Index (RONI), ERSSTv6",
+      "path": "https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt"
+    },
+    {
+      "title": "NOAA CPC, Cold and warm episodes by season, ONI (ERSSTv6) table",
+      "path": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/"
+    },
+    {
+      "title": "NOAA CPC, Relative Oceanic Niño Index table",
+      "path": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/"
+    },
+    {
+      "title": "NWS Public Information Statement 26-05: RONI used for official ENSO monitoring from 1 February 2026",
+      "path": "https://www.weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf"
+    },
+    {
+      "title": "NOAA CPC, weekly Niño region sea surface temperatures (OISST v2.1, 1991–2020 base)",
+      "path": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "name": "seasons",
+      "path": "data/seasons.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Three-month season, e.g. DJF = December–February"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the season (for DJF, the January–February year)"
+          },
+          {
+            "name": "centre_month",
+            "type": "date",
+            "description": "Middle month of the season"
+          },
+          {
+            "name": "nino34_sst_c",
+            "type": "number",
+            "description": "Niño 3.4 sea surface temperature, three-month mean, °C"
+          },
+          {
+            "name": "oni",
+            "type": "number",
+            "description": "Oceanic Niño Index: Niño 3.4 temperature difference from normal (centred 30-year base periods updated every five years), °C"
+          },
+          {
+            "name": "oni_phase",
+            "type": "string",
+            "description": "El Niño, La Niña or Neutral as NOAA colours the season in its ONI table"
+          },
+          {
+            "name": "roni",
+            "type": "number",
+            "description": "Relative Oceanic Niño Index: Niño 3.4 anomaly against a fixed 1991–2020 base minus the tropical-mean (20°N–20°S) anomaly, rescaled to ONI's variance, °C"
+          },
+          {
+            "name": "roni_phase",
+            "type": "string",
+            "description": "El Niño, La Niña or Neutral as NOAA colours the season in its RONI table"
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "season"
+        ]
+      }
+    },
+    {
+      "name": "episodes",
+      "path": "data/episodes.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "index",
+            "type": "string",
+            "description": "ONI or RONI"
+          },
+          {
+            "name": "phase",
+            "type": "string"
+          },
+          {
+            "name": "start",
+            "type": "string",
+            "description": "First season of the episode"
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "description": "Last season so far"
+          },
+          {
+            "name": "seasons",
+            "type": "integer",
+            "description": "Number of overlapping three-month seasons"
+          },
+          {
+            "name": "peak",
+            "type": "number",
+            "description": "Largest reading in the episode (most negative for La Niña), °C"
+          },
+          {
+            "name": "peak_season",
+            "type": "string"
+          },
+          {
+            "name": "ongoing",
+            "type": "string",
+            "description": "yes if the episode was still running in the latest season"
+          }
+        ],
+        "primaryKey": [
+          "index",
+          "start"
+        ]
+      }
+    },
+    {
+      "name": "nino-weekly",
+      "path": "data/nino-weekly.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "week_centre",
+            "type": "date",
+            "description": "Centre day of the week"
+          },
+          {
+            "name": "nino12_sst_c",
+            "type": "number",
+            "description": "Niño 1+2 sea surface temperature, weekly mean, °C"
+          },
+          {
+            "name": "nino12_anomaly_c",
+            "type": "number",
+            "description": "Niño 1+2 temperature difference from the 1991–2020 average for that week, °C"
+          },
+          {
+            "name": "nino3_sst_c",
+            "type": "number",
+            "description": "Niño 3 sea surface temperature, weekly mean, °C"
+          },
+          {
+            "name": "nino3_anomaly_c",
+            "type": "number",
+            "description": "Niño 3 temperature difference from the 1991–2020 average for that week, °C"
+          },
+          {
+            "name": "nino34_sst_c",
+            "type": "number",
+            "description": "Niño 3.4 sea surface temperature, weekly mean, °C"
+          },
+          {
+            "name": "nino34_anomaly_c",
+            "type": "number",
+            "description": "Niño 3.4 temperature difference from the 1991–2020 average for that week, °C"
+          },
+          {
+            "name": "nino4_sst_c",
+            "type": "number",
+            "description": "Niño 4 sea surface temperature, weekly mean, °C"
+          },
+          {
+            "name": "nino4_anomaly_c",
+            "type": "number",
+            "description": "Niño 4 temperature difference from the 1991–2020 average for that week, °C"
+          }
+        ],
+        "primaryKey": [
+          "week_centre"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "oni-since-1950",
+      "title": "The 2026 El Niño tops the traditional index, but not NOAA's official relative index",
+      "resources": [
+        "seasons"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "fold": [
+              "oni",
+              "roni"
+            ],
+            "as": [
+              "index",
+              "value"
+            ]
+          },
+          {
+            "calculate": "datum.index == 'oni' ? 'Traditional index (ONI)' : 'Relative index (RONI, official since 2026)'",
+            "as": "Index"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.6
+        },
+        "encoding": {
+          "x": {
+            "field": "centre_month",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "value",
+            "type": "quantitative",
+            "axis": {
+              "title": "°C above or below normal"
+            }
+          },
+          "color": {
+            "field": "Index",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "range": [
+                "#c2410c",
+                "#1d4ed8"
+              ]
+            },
+            "legend": {
+              "orient": "top",
+              "labelLimit": 400
+            }
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5"
+          }
+        }
+      }
+    }
+  ],
+  "status": "structured"
+}
