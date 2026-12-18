@@ -1,4 +1,4 @@
-El Niño and La Niña measured by NOAA's two Oceanic Niño Indices for every three-month season since 1950: the traditional index (ONI), the temperature of the central Pacific (the Niño 3.4 region) above or below normal, and the relative index (RONI), which NOAA has used for official monitoring since February 2026. With NOAA's own El Niño and La Niña classification, a list of every episode, and weekly temperatures in four Pacific regions since September 1981.
+The 2026 El Niño reached 2.7°C on NOAA's traditional index in September–November, the highest since 1950, but 2.2°C on the relative index NOAA has used officially since February 2026, below 1982–83, 1997–98 and 2015–16. El Niño and La Niña measured by NOAA's two Oceanic Niño Indices for every three-month season since 1950: the traditional index (ONI), the temperature of the central Pacific (the Niño 3.4 region) above or below normal, and the relative index (RONI), which NOAA has used for official monitoring since February 2026. With NOAA's own El Niño and La Niña classification, a list of every episode, and weekly temperatures in four Pacific regions since September 1981.
 
 ## What stands out
 

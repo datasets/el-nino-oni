@@ -1,7 +1,7 @@
 {
   "name": "el-nino-oni",
   "title": "El Niño and La Niña: the Oceanic Niño Index since 1950 (ONI and RONI)",
-  "description": "NOAA's two Oceanic Niño Indices for every three-month season since 1950: the traditional ONI and the relative index (RONI) NOAA has used officially since February 2026, with NOAA's El Niño and La Niña classification, every episode, and weekly Pacific sea temperatures since 1981. On the traditional index the 2026 El Niño reached 2.7°C in September–November, the highest since 1950; on the relative index, which allows for the warming of the whole tropics, it reached 2.2°C, still below 1982–83, 1997–98 and 2015–16.",
+  "description": "The 2026 El Niño reached 2.7°C on NOAA's traditional index in September–November, the highest since 1950, but 2.2°C on the relative index NOAA has used officially since February 2026, below 1982–83, 1997–98 and 2015–16. Both Oceanic Niño Indices for every three-month season since 1950, NOAA's El Niño and La Niña classification, every episode, and weekly Pacific sea temperatures since 1981.",
   "licenses": [
     {
       "name": "US-PD",
