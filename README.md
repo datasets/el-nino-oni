@@ -4,6 +4,10 @@ The 2026 El Niño reached 2.7°C on NOAA's traditional index in September–Nove
 
 Whether the 2026 El Niño is the strongest on record depends on the yardstick. On the traditional index it reached 2.7°C above normal in September–November 2026, the highest since 1950, beating 2015–16 (2.6°C) and 1997–98 (2.4°C), and it was still rising. On the relative index, which subtracts the warming of the whole tropics, it reached 2.2°C, below 1982–83 (2.4°C), 1997–98 and 2015–16 (both 2.3°C). Part of this year's record heat in the central Pacific is background warming across the tropical oceans.
 
+## Stories from this data
+
+- [Why did a record El Niño rank only fourth?](https://datahub.io/blog/el-nino-record): The central Pacific just had its hottest three months since 1950, yet on NOAA’s new index the 2026 El Niño ranks only fourth.
+
 ## Data
 
 - `seasons`: one row per overlapping three-month season (DJF, JFM, …) since 1950: Niño 3.4 temperature, ONI and RONI, and NOAA's phase for each (El Niño, La Niña or neutral).
