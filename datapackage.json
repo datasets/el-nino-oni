@@ -266,7 +266,9 @@
             },
             "legend": {
               "orient": "top",
-              "labelLimit": 400
+              "labelLimit": 400,
+              "columns": 1,
+              "direction": "vertical"
             }
           }
         },
